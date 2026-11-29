@@ -4,7 +4,7 @@ Usage: python3 virda.py check | now | days <start YYYY-MM-DD WIB> <n>
 import json, subprocess, sys, datetime, os
 
 ACC = "6afc6815fc43f81b789dc731"  # Threads @bidanvirdaa
-BASE = "https://comment-center-edugamelabs.netlify.app/virda/"
+BASE = "https://bidanvirda-media.netlify.app/virda/"
 IMG = {
  "selfie": "virda-01-bidan-dan-bayi.jpg", "kenalan": "virda-02-kenalan.jpg", "wajah": "virda-03-wajah-kecil.jpg",
  "pulas": "virda-04-tidur-pulas.jpg", "tunda": "virda-05-kapan-ditunda.jpg", "adnan": "virda-06-testimoni-adnan.jpg",
