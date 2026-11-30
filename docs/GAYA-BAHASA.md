@@ -131,3 +131,12 @@ Lalu baca keras-keras satu kali. Kalau terdengar seperti iklan, ubah jadi kalima
 - "Jelek tapi dipakai jauh lebih berharga daripada bagus tapi cuma jadi file di laptop."
 - "Gaji boleh habis. Jawatan boleh tamat. Tapi nama cikgu hidup dalam ingatan murid sampai bila-bila."
 - "Tak perlu pandai coding pun!"
+
+## 9. Pelajaran dari top 10 (data Repliz 30 Nov 2026)
+
+Detail di `docs/ANALISA-TOP-THREADS.md`. Ringkasnya:
+- Hook post pertama 1–3 baris saja, tidak menjelaskan cara.
+- Pakai salah satu hook terbukti: pengakuan "ketagih/kecanduan … sejak jumpa cara ni 😭", berita alat gratis ("BANYAK YANG BAHAS X, PADAHAL Y FREE"), seri "BELAJAR [ALAT] UNTUK CIKGU STEP BY STEP / Episod:", "KHAS/KHUSUS UNTUK [golongan] … Save siap-siap", larangan "Berhenti minta AI '…'", atau pengumuman rilis.
+- Sebut nama game/alat yang dikenal semua orang (Roblox, Mobile Legends, Claude, Gemini Canvas). Game generik tanpa nama terkenal jauh lebih rendah.
+- "free/percuma/gratis" + golongan (cikgu, lecturer, dosen, educator) hampir selalu ada di post yang tembus.
+- Jam terbaik: @auzanhasfi 21:00 WIB, @auzan_hasfi 05:50 WIB, @edugamelabs.id 05:00 / 17:00 WIB.
