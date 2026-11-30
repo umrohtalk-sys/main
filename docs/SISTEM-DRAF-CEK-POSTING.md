@@ -25,3 +25,13 @@ Dibuat 30 Nov 2026 atas permintaan pemilik: setiap thread **harus dibuat draf du
 6. **Posting**: `python3 tools/thread/posting.py kirim <draf>` (cek ulang otomatis, lalu jadwalkan di Repliz; scheduleId disimpan ke draf).
 7. **Cek setelah tayang**: `python3 tools/thread/posting.py status <scheduleId>` sampai utama + 8 balasan `success` dan lampiran ada di balasan 3. Kalau ada yang error → `repliz_retry_schedule`.
 8. Catat game yang dipakai di SOP bagian 14, commit draf.
+
+## Thread pendek / jadwal massal bank konten (ditambahkan 30 Nov 2026)
+
+Kejadian 30 Nov: 273 post formula (3x sehari s/d 30 Des) dijadwalkan sesi lain pada 29 Nov tanpa cek. Hasilnya tayang jelek: tanpa link galeri/Pro/WA, CTA "Komen VIDEO/PROMPT/GAME" di akun yang tidak punya otomasi, catatan produksi ("Reel: … Threads: …") ikut terposting, hook formula lemah.
+
+Aturan:
+1. Jadwal pendek apa pun (SOP D, bank konten, formula Afiq) WAJIB dicek dengan `python3 tools/thread/cek_pendek.py pending.json` sebelum dibuat dan sesudah dijadwalkan.
+2. Perbaikan mekanis: `REPLIZ_HELPER=<mcp.py> python3 tools/thread/perbaiki_pendek.py pending.json --lihat 5` (lihat dulu) lalu `--kirim`. Yang diperbaiki: catatan bocor, CTA mati → link langsung sesuai isi kalimat (Prompt Video → lpvideo, Prompt Generator → lptoolsid, Masterclass → lpindo, mentoring → mentoring1on1, template/game → demoprompt), "Mari/anda/bikin" → gaya akun, hook "Saya cuba ubah X jadi Y guna Z" → "Berhenti minta Z 'buatkan Y' terus.", tambah balasan penutup (galeri + Pro + grup WA), topic akun.
+3. CTA "Komen …" hanya boleh kata kunci yang ada otomasinya: Threads @auzan_hasfi = TOOLS & NAK. Akun lain: tulis link langsung.
+4. Setiap pagi: cek post yang tayang hari itu, tulis ulang hook lemah ("Dulu saya…", "Saya bina game X tanpa…") secara manual kalau sempat.
