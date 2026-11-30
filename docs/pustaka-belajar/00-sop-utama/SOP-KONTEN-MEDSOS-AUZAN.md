@@ -290,15 +290,15 @@ Base: `https://preview.edugamelabs.com/kertas-tinta/games/<slug>/`
 
 | Game | Ala | slug | Sudah dipakai di thread |
 |---|---|---|---|
-| Clawd vs Zombi | Plants vs Zombies (Soal Matahari) | `clawd-vs-zombi` | 23 Nov @auzanhasfi, @auzan_hasfi |
+| Clawd vs Zombi | Plants vs Zombies (Soal Matahari) | `clawd-vs-zombi` | 23 Nov @auzanhasfi, @auzan_hasfi; 30 Nov 10:28 @edugamelabs.id |
 | Lari Clawd | Temple Run (gerbang 3 jalur) | `lari-clawd` | 23 Nov @edugamelabs.id |
-| Mahkota Clawd | Clash Royale (Soal Eliksir) | `mahkota-clawd` | 23 Nov malam @auzanhasfi |
-| Liga Stik Pro | PES / bola sepak (Soal Momen) | `liga-stik-pro` | 23 Nov malam @auzan_hasfi |
+| Mahkota Clawd | Clash Royale (Soal Eliksir) | `mahkota-clawd` | 23 Nov malam @auzanhasfi; 30 Nov 10:28 @auzan_hasfi |
+| Liga Stik Pro | PES / bola sepak (Soal Momen) | `liga-stik-pro` | 23 Nov malam @auzan_hasfi; 30 Nov 19:52 @edugamelabs.id |
 | Bola Hamster Clawd | Hamsterball (3 pintu jawapan) | `bola-hamster-clawd` | 23 Nov malam @edugamelabs.id |
-| Lastik Clawd | Angry Birds (soalan sebelum lontaran) | `lastik-clawd` | 24 Nov @auzanhasfi |
+| Lastik Clawd | Angry Birds (soalan sebelum lontaran) | `lastik-clawd` | 24 Nov @auzanhasfi; 30 Nov 19:51 @auzan_hasfi |
 | Dunia Clawd | Roblox obby 3D | `dunia-clawd` | 24 Nov @auzan_hasfi; 26 Nov ketiga akun (format "Berhenti minta AI" + 4 prompt bertahap) |
-| Potong Tali Clawd | Cut the Rope (Soal Bintang) | `potong-tali-clawd` | 24 Nov @edugamelabs.id |
-| Arena Clawd Pro | Mobile Legends / MOBA | `arena-clawd-pro` (juga preview.edugamelabs.com/arena-clawd/) | belum (dipakai di post rujukan lama) |
+| Potong Tali Clawd | Cut the Rope (Soal Bintang) | `potong-tali-clawd` | 24 Nov @edugamelabs.id; 30 Nov 10:28 @auzanhasfi |
+| Arena Clawd Pro | Mobile Legends / MOBA | `arena-clawd-pro` (juga preview.edugamelabs.com/arena-clawd/) | belum (dipakai di post rujukan lama); 30 Nov 19:50 @auzanhasfi |
 | Siaga Merdeka | Red Alert RTS | `siaga-merdeka` | belum |
 | Bilik Misteri Clawd | Escape room labirin | `bilik-misteri-clawd` | belum |
 | Catur Ajaib Clawd | Magic Chess auto-battler | `catur-ajaib-clawd` | belum |

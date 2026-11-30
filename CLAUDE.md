@@ -7,3 +7,5 @@
   3. `docs/pustaka-belajar/CLAUDE.md` dan `README.md` (peta seluruh pustaka)
 - Jangan pernah menulis kunci API ke file, repo, atau chat. Kunci disimpan di Network secrets environment cloud.
 - Kalau pemilik memberi aturan gaya baru, tambahkan ke `docs/GAYA-BAHASA.md`.
+- Thread game (pola 9 post) WAJIB lewat sistem `docs/SISTEM-DRAF-CEK-POSTING.md`: draf di `drafts/thread/`, cek `tools/thread/posting.py cek` sampai LULUS, analisa manual, baru `kirim`, lalu cek `status` setelah tayang. Jangan posting thread yang belum lulus cek.
+- Patokan performa: `docs/ANALISA-TOP-THREADS.md` (Threads) dan `docs/ANALISA-TOP-IG.md` (IG).
