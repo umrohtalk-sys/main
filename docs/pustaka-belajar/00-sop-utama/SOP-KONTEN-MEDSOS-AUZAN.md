@@ -341,3 +341,9 @@ Sebelum dipakai, cek link hidup: `curl -s -o /dev/null -w "%{http_code}" <url>` 
 - Media di-hosting di situs Netlify khusus **https://bidanvirda-media.netlify.app/virda/** (6 foto + 1 video kompres). JANGAN taruh di situs lain: 29 Nov jadwal gagal karena folder `virda/` di Comment Center hilang setelah situs itu di-deploy ulang.
 - Skrip: `tools/virda/virda.py` (10 caption bergilir + rotasi video/foto/album). `python3 virda.py days <YYYY-MM-DD> <n>` menjadwalkan n hari ke depan via Repliz.
 - Sudah terjadwal: 26 Nov (langsung) dan 27 Nov – 26 Des 2026. Perpanjang sebelum 26 Des.
+
+### 17b. Thread edukasi Bidan Virda (diminta pemilik 30 Nov 2026)
+
+- Pola 8 post: hook ≤3 baris tanpa link → 5 poin bernomor (berbasis riset web, ada batas "kapan ke dokter") → link artikel sumber → pricelist https://bidanvirda.edugamelabs.com. Bahasa Indonesia, suara Virda ("aku", "Bun"). Jangan tulis harga di thread (harga lama belum dikonfirmasi), cukup link pricelist.
+- Alat: `tools/virda/thread_edukasi.py cek|kirim|status <draf>`. Draf: `drafts/thread/virda/`.
+- Terjadwal 1–7 Des 2026 jam 19:50 WIB (pijat bayi, tali pusat, bayi kuning, kolik, pijat oksitosin, tummy time, baby blues). Jalan terpisah dari posting foto harian 06:19.
