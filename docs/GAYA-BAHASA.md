@@ -140,3 +140,11 @@ Detail di `docs/ANALISA-TOP-THREADS.md`. Ringkasnya:
 - Sebut nama game/alat yang dikenal semua orang (Roblox, Mobile Legends, Claude, Gemini Canvas). Game generik tanpa nama terkenal jauh lebih rendah.
 - "free/percuma/gratis" + golongan (cikgu, lecturer, dosen, educator) hampir selalu ada di post yang tembus.
 - Jam terbaik: @auzanhasfi 21:00 WIB, @auzan_hasfi 05:50 WIB, @edugamelabs.id 05:00 / 17:00 WIB.
+
+## 10. Pelajaran dari top 10 IG @auzan_hasfi (data Repliz 30 Nov 2026)
+
+Detail di `docs/ANALISA-TOP-IG.md`. Ringkasnya:
+- Pembawa FYP di IG: perbandingan "Malaysia vs [negara] + gaji cikgu", "Nak jadi cikgu/pensyarah JOM tengok", dan emosi/kehidupan cikgu (balik kerja penat, multitalent, kenangan sekolah). Konten AI/game sendiri median cuma ±3 rb.
+- Caption IG yang tembus umumnya 1 baris + pertanyaan ringan untuk komen, lalu hashtag #fyp #malaysia #cikgu + 2.
+- AI/tools masuk sebagai CTA "Komen TOOLS" di bawah video cerita/emosi, bukan sebagai topik utama.
+- Jam terbaik IG: 04:30–06:00 WIB dan 11:00–17:00 WIB.
