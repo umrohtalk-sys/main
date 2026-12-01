@@ -353,3 +353,9 @@ Sebelum dipakai, cek link hidup: `curl -s -o /dev/null -w "%{http_code}" <url>` 
 - Pemilik minta urutan media album: **video pijat bayi → foto bidan gendong bayi → slide poster** (kenalan, tidur pulas, kapan ditunda, testimoni Adnan, wajah kecil). Caption gaya "Wargaaa, semangatin aku…" (caption pertama pemilik), diubah sedikit tiap posting.
 - Data 30 Nov: album "Wargaaa semangatin" median ±1,5 rb, maks 71,9 rb; foto tunggal hanya 291–444. Jadi posting Virda sebaiknya selalu album dengan urutan ini.
 - 1 Des 19:10 WIB: album urutan ini dijadwalkan (scheduleId 6b0eb731e1c4b4134a5e7f3b).
+
+### 17d. Aturan harian Virda (2 Des 2026, pemilik)
+
+- **Setiap hari 06:19 WIB** di Threads @bidanvirdaa: caption **persis** "Wargaaa, semangatin aku dongg 🥹❤️ / Aku bidan resign dan sekarang tiap babycare dan Newborn care keliling di Jember / Gak tertarik juga gapapa, pura-pura tanya harga atau bantu tap love aja udah berarti banget buat aku. Siapa tahu dari Threads ada rezeki yang mampir 🥲🫶🏻", tanpa variasi caption.
+- Selalu album 7 media urutan 17c (video, foto bidan gendong, kenalan, tidur pulas, kapan ditunda, testimoni Adnan, wajah kecil).
+- Perintah: `REPLIZ_HELPER=<mcp.py> python3 tools/virda/virda.py harian <YYYY-MM-DD> <n>`. Terjadwal 2 Des 2026 - 31 Jan 2027. **Perpanjang sebelum 31 Jan 2027.**

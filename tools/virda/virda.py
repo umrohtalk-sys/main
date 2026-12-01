@@ -1,4 +1,4 @@
-"""Jadwal harian Threads @bidanvirdaa jam 06:19 WIB (23:19 UTC hari sebelumnya).
+"""PAKAI `harian` (aturan 2 Des 2026: caption tetap + album). Jadwal harian Threads @bidanvirdaa jam 06:19 WIB (23:19 UTC hari sebelumnya).
 Usage: python3 virda.py check | now | days <start YYYY-MM-DD WIB> <n>
 """
 import json, subprocess, sys, datetime, os
@@ -35,6 +35,18 @@ def media_for(i):
         return "album", [{"type": "image", "url": BASE + IMG[x]} for x in order]
     return "image", [{"type": "image", "url": BASE + IMG[k]}]
 
+# --- Aturan pemilik 2 Des 2026: SETIAP HARI 06:19 WIB, caption PERSIS ini, selalu album urutan SOP 17c ---
+CAPTION_HARIAN = 'Wargaaa, semangatin aku dongg 🥹❤️\n\nAku bidan resign dan sekarang tiap babycare dan Newborn care keliling di Jember \n\nGak tertarik juga gapapa, pura-pura tanya harga atau bantu tap love aja udah berarti banget buat aku. Siapa tahu dari Threads ada rezeki yang mampir 🥲🫶🏻'
+ORDER_HARIAN = ["selfie", "kenalan", "pulas", "tunda", "adnan", "wajah"]
+
+def payload_harian(when):
+    medias = [{"type": "video", "url": BASE + VIDEO, "alt": "Bidan Virda memijat punggung bayi baru lahir"}] + \
+             [{"type": "image", "url": BASE + IMG[x]} for x in ORDER_HARIAN]
+    return {"accountId": ACC, "type": "album", "description": CAPTION_HARIAN, "medias": medias, "scheduleAt": when}
+
+def when_0619(day):
+    return (datetime.datetime(day.year, day.month, day.day, 6, 19) - datetime.timedelta(hours=7)).strftime('%Y-%m-%dT%H:%M:00.000Z')
+
 def payload(i, when, caption_i=None, kind=None):
     t, m = media_for(i)
     if kind == "album":
@@ -44,7 +56,8 @@ def payload(i, when, caption_i=None, kind=None):
 
 def send(p):
     here = os.path.dirname(os.path.abspath(__file__))
-    out = subprocess.run(["python3", os.path.join(here, "..", "mcp.py"), "repliz", "repliz_create_schedule", json.dumps(p)],
+    helper = os.environ.get("REPLIZ_HELPER") or os.path.join(here, "..", "mcp.py")
+    out = subprocess.run(["python3", helper, "repliz", "repliz_create_schedule", json.dumps(p)],
                          capture_output=True, text=True, cwd=os.path.join(here, ".."))
     return (out.stdout + out.stderr).strip()
 
@@ -55,6 +68,11 @@ if __name__ == "__main__":
     elif cmd == "now":
         when = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M:00.000Z')
         print(when, send(payload(0, when, 0, "album")))
+    elif cmd == "harian":  # python3 virda.py harian <YYYY-MM-DD> <n>  -> jadwalkan n hari, 06:19 WIB, caption tetap
+        start = datetime.date.fromisoformat(sys.argv[2])
+        for d in range(int(sys.argv[3])):
+            day = start + datetime.timedelta(days=d)
+            print(day, send(payload_harian(when_0619(day))).replace("\n", " ")[:80])
     elif cmd == "days":
         start = datetime.date.fromisoformat(sys.argv[2]); n = int(sys.argv[3])
         for d in range(n):
