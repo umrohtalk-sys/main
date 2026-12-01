@@ -347,3 +347,9 @@ Sebelum dipakai, cek link hidup: `curl -s -o /dev/null -w "%{http_code}" <url>` 
 - Pola 8 post: hook ≤3 baris tanpa link → 5 poin bernomor (berbasis riset web, ada batas "kapan ke dokter") → link artikel sumber → pricelist https://bidanvirda.edugamelabs.com. Bahasa Indonesia, suara Virda ("aku", "Bun"). Jangan tulis harga di thread (harga lama belum dikonfirmasi), cukup link pricelist.
 - Alat: `tools/virda/thread_edukasi.py cek|kirim|status <draf>`. Draf: `drafts/thread/virda/`.
 - Terjadwal 1–7 Des 2026 jam 19:50 WIB (pijat bayi, tali pusat, bayi kuning, kolik, pijat oksitosin, tummy time, baby blues). Jalan terpisah dari posting foto harian 06:19.
+
+### 17c. Urutan album Virda yang dipakai (1 Des 2026)
+
+- Pemilik minta urutan media album: **video pijat bayi → foto bidan gendong bayi → slide poster** (kenalan, tidur pulas, kapan ditunda, testimoni Adnan, wajah kecil). Caption gaya "Wargaaa, semangatin aku…" (caption pertama pemilik), diubah sedikit tiap posting.
+- Data 30 Nov: album "Wargaaa semangatin" median ±1,5 rb, maks 71,9 rb; foto tunggal hanya 291–444. Jadi posting Virda sebaiknya selalu album dengan urutan ini.
+- 1 Des 19:10 WIB: album urutan ini dijadwalkan (scheduleId 6b0eb731e1c4b4134a5e7f3b).
