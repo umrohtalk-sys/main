@@ -148,3 +148,14 @@ Detail di `docs/ANALISA-TOP-IG.md`. Ringkasnya:
 - Caption IG yang tembus umumnya 1 baris + pertanyaan ringan untuk komen, lalu hashtag #fyp #malaysia #cikgu + 2.
 - AI/tools masuk sebagai CTA "Komen TOOLS" di bawah video cerita/emosi, bukan sebagai topik utama.
 - Jam terbaik IG: 04:30–06:00 WIB dan 11:00–17:00 WIB.
+
+## Hook "gaya ajak" untuk thread ketagih game (aturan pemilik, 2 Des 2026)
+Rujukan: https://www.threads.com/@izyansyah1/post/DgZ8d4RksHQ
+Hook post 1 boleh panjang (maks 500 karakter, 9 baris) dengan urutan:
+1. "Cikgu, lepas ni tak perlu lagi [kerja/masalah lama]. Tak perlu. Tak perlu." (ID: "Guru, mulai sekarang nggak perlu lagi … Nggak perlu. Nggak perlu.")
+2. "Aku dah ketagih bina game sendiri. Kali ni game ala [Game terkenal] …, dan aku ajar sekarang juga caranya. Salin prompt > tampal dalam AI > game siap > …"
+3. "Nak belajar tak? Like dan repost dulu… Belum follow? Follow cepat…"
+4. "Lets jom!" (ID: "Yuk mulai!")
+5. "*Disclaimer: Step ni panjang, tapi aku janji berbaloi." (ID: "…worth it.")
+Isi di bawahnya tetap pola ketagih 8 post bernomor, dengan galeri, Pro, grup WA, dan website edugamelabs.com di post terakhir. `cek_thread.py` mengenali gaya ini dari kata "Disclaimer".
+Semua thread baru dikirim dulu ke Telegram pemilik untuk APPROVE sebelum dijadwalkan.

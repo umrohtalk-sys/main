@@ -69,7 +69,12 @@ def main():
     # 2. hook
     if P:
         h = P[0]; baris = [b for b in h.splitlines() if b.strip()]
-        if len(baris) > 3 or len(h) > 220: gagal.append(f"Hook terlalu panjang ({len(baris)} baris, {len(h)} karakter). Maks 3 baris / 220 karakter.")
+        gaya_ajak = "disclaimer" in h.lower()  # gaya "Cikgu, lepas ni tak perlu… Lets jom! *Disclaimer" (permintaan pemilik 2 Des 2026)
+        if gaya_ajak:
+            if len(h) > 500 or len(baris) > 9: gagal.append(f"Hook gaya ajak terlalu panjang ({len(baris)} baris, {len(h)} karakter). Maks 9 baris / 500 karakter.")
+            if len(baris[0]) > 160: gagal.append("Hook gaya ajak: baris pertama maks 160 karakter.")
+            if not re.search(r"like|repost", h.lower()): gagal.append("Hook gaya ajak harus ada ajakan like/repost dan follow.")
+        elif len(baris) > 3 or len(h) > 220: gagal.append(f"Hook terlalu panjang ({len(baris)} baris, {len(h)} karakter). Maks 3 baris / 220 karakter.")
         if "http" in h or ".com" in h: gagal.append("Hook tidak boleh berisi link.")
         if not re.search(HOOK_KUAT, h.lower()): saran.append("Hook belum memakai pola terbukti (ketagih/kecanduan, berhenti, KHAS/KHUSUS UNTUK, step by step, free/percuma).")
         if not re.search(NAMA_TERKENAL, h.lower()): saran.append("Hook belum menyebut game/alat terkenal (Roblox, Mobile Legends, Clash Royale…). Data: game generik views jauh lebih rendah.")
