@@ -1,0 +1,146 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow EduGame</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Tata letak: bilah atas ala n8n, kanvas bertitik dengan node 64px dan garis lengkung, panel detail node di kanan (bawah di ponsel). */
+:root{--bg:#f6f6f8;--surf:#fff;--ink:#1d1d24;--mute:#6b6b78;--line:#e1e1e8;--dot:#cfcfd8;--edge:#9a9aa8;
+--pink:#ec6f90;--pink-ink:#fff;--ok:#2fa05e;--okbg:#e2f5ea;--err:#e5484d;--sel:#ec6f90;
+--f:'Geist','Segoe UI',-apple-system,sans-serif;--fm:'Geist Mono',ui-monospace,Menlo,monospace;--r:8px}
+@supports (color:oklch(50% .1 5)){:root{--pink:oklch(68.08% .148 5.02);--ok:oklch(63.2% .186 147.37);--err:oklch(58.3% .2387 28.48)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171c;--surf:#232329;--ink:#ececf1;--mute:#a0a0ae;--line:#34343d;--dot:#33333c;--edge:#6d6d7c;--okbg:#17352436;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171c;--surf:#232329;--ink:#ececf1;--mute:#a0a0ae;--line:#34343d;--dot:#33333c;--edge:#6d6d7c;--okbg:#17352436;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f);padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);max-width:1200px;margin:0 auto}
+.top h1{font:600 15px var(--f);margin:0}.top .sp{flex:1}
+.pill{font:500 11px var(--fm);padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.btn{font:500 13px var(--f);padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--pink);border-color:var(--pink);color:var(--pink-ink)}
+.btn:focus-visible,.node:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.wrap{max-width:1200px;margin:16px auto 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.canvas{border:1px solid var(--line);border-radius:12px;overflow:auto;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;min-width:0}
+.stage{position:relative;width:1340px;height:480px}
+svg.edges{position:absolute;inset:0;pointer-events:none}
+.edge{fill:none;stroke:var(--edge);stroke-width:2;stroke-linejoin:round}
+.edge.on{stroke:var(--ok)}
+.edge.run{stroke:var(--pink);stroke-dasharray:6 5;animation:d .6s linear infinite}
+@keyframes d{to{stroke-dashoffset:-11}}
+.node{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:var(--r);background:var(--surf);border:2px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink)}
+.node.trig{border-radius:32px 8px 8px 32px}
+.node[aria-pressed=true]{border-color:var(--sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--sel) 25%,transparent)}
+.node.done{border-color:var(--ok)}.node.run{border-color:var(--pink)}
+.node svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.node .ck{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--ok);display:none;place-items:center}
+.node.done .ck{display:grid}.ck svg{width:11px;height:11px;stroke:#fff;stroke-width:3}
+.lab{position:absolute;transform:translateX(-50%);width:128px;background:var(--bg);border-radius:6px;padding:1px 0;text-align:center;font:500 12px/1.3 var(--f);pointer-events:none}
+.lab small{display:block;color:var(--mute);font:400 11px var(--f)}
+.chip{position:absolute;transform:translate(-50%,-50%);font:500 10px var(--fm);background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mute)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;position:sticky;top:12px}
+.panel h2{font:600 16px var(--f);margin:0 0 2px}
+.panel .ty{font:400 12px var(--fm);color:var(--mute);margin-bottom:12px}
+.panel dl{display:grid;gap:10px;margin:0}
+.panel dt{font:500 11px var(--fm);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.panel dd{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.st{display:inline-block;font:500 11px var(--fm);padding:2px 7px;border-radius:4px;background:var(--okbg);color:var(--ok)}
+.note{font:400 12px var(--fm);color:var(--mute);max-width:1200px;margin:0 auto 32px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(prefers-reduced-motion:reduce){.edge.run{animation:none}}
+
+.modes{display:flex;gap:6px;max-width:1200px;margin:14px auto 0;flex-wrap:wrap}
+.modes button{font:500 13px var(--f);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--mute);cursor:pointer}
+.modes button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.wait{border-color:#e0a21b;animation:p 1s ease-in-out infinite}.node.err{border-color:var(--err)}
+@keyframes p{50%{box-shadow:0 0 0 5px rgba(224,162,27,.25)}}
+.ctl{display:grid;gap:10px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .btn{padding:7px 10px}
+.log{font:400 12px/1.5 var(--fm);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .e{color:var(--err)}.log .o{color:var(--ok)}.log .w{color:#b57d00}
+.chat{display:grid;gap:6px;max-height:200px;overflow:auto;margin-bottom:8px}
+.bub{padding:7px 10px;border-radius:10px;background:var(--bg);font-size:13px;justify-self:start;max-width:92%}
+.bub.me{background:var(--pink);color:#fff;justify-self:end}
+input[type=text]{flex:1;min-width:0;font:400 13px var(--f);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.jd{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.jd small{color:var(--mute);font-family:var(--fm)}
+.gate{display:none;gap:8px}.gate.on{display:flex}
+</style></head><body>
+<div class="top"><h1>EduGame · Workflow</h1><span class="pill" id="live">memeriksa…</span><span class="sp"></span></div>
+<div class="modes" role="tablist"><button role="tab" data-m="jadwal" aria-selected="true">Jadwal</button><button role="tab" data-m="klik" aria-selected="false">Klik</button><button role="tab" data-m="chat" aria-selected="false">Chat</button></div>
+<div class="wrap"><div class="canvas"><div class="stage" id="stage"></div></div>
+<aside class="panel"><div class="ctl" id="ctl"></div><div class="gate" id="gate"><button class="btn p" id="ap" type="button">Approve</button><button class="btn" id="rv" type="button">Revisi</button></div>
+<h2 style="font-size:13px;margin:12px 0 6px">Log langsung</h2><div class="log" id="log" aria-live="polite">Belum ada yang berjalan.</div></aside></div>
+<script>
+const IC={
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ filter:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+ send:'<path d="M21 3 3 11l7 3 3 7z"/><path d="m10 14 11-11"/>',
+ wait:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9"/>',
+ branch:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8.5c0 5 6 4 6 8M18 8.5c0 5-6 4-6 8"/>',
+ up:'<path d="M12 16V5M7 10l5-5 5 5M5 20h14"/>',
+ chk:'<path d="M5 12l5 5 9-10"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 6-5 4 3 3-2 3 3"/>'
+};
+// x,y = titik tengah node
+const N=[
+ {id:'t1',x:90,y:130,ic:'clock',trig:1,l:'Jadwal',s:'06:00 · 17:00 WIB',ty:'Schedule Trigger',p:'Setiap hari 06:00 dan 17:00 WIB\n(slot 12:00 dicoret)',o:'Memulai satu thread per akun'},
+ {id:'n2',x:260,y:130,ic:'doc',l:'Buat draf',s:'9 post + prompt',ty:'Claude · Code',p:'Hook gaya ajak, 8 post bernomor,\nprompt lampiran 4 bagian',o:'drafts/thread/<tanggal>-<jam>-<akun>.json'},
+ {id:'n3',x:430,y:130,ic:'filter',l:'Filter cek',s:'cek_thread.py',ty:'IF',p:'Maks 9 baris / 500 karakter hook\nLink preview kode 200\nBahasa sesuai akun',o:'lulus → lanjut · gagal → perbaiki draf'},
+ {id:'n4',x:600,y:130,ic:'send',l:'Kirim ke Telegram',s:'minta approve',ty:'Telegram · Send Message',p:'Chat: pemilik\nTombol: Approve, Revisi',o:'Pratinjau hook + hasil filter'},
+ {id:'n5',x:770,y:130,ic:'branch',l:'Balasan kamu',s:'Approve atau Revisi',ty:'Switch',p:'Approve → unggah\nRevisi → catatan masuk ke draf, tanya lagi',o:'Menunggu tombol atau teks dari Telegram'},
+ {id:'n6',x:940,y:130,ic:'up',l:'Unggah 3 akun',s:'Repliz',ty:'HTTP Request',p:'@auzanhasfi · @auzan_hasfi · @edugamelabs.id\nLampiran prompt di balasan 3',o:'9 post per akun terjadwal'},
+ {id:'n7',x:1110,y:130,ic:'chk',l:'Cek status',s:'setelah tayang',ty:'HTTP Request',p:'posting.py status <id>',o:'Utama dan 8 balasan harus success'},
+ {id:'n8',x:1270,y:130,ic:'send',l:'Lapor',s:'ke Telegram',ty:'Telegram · Send Message',p:'Ringkasan tayang atau gagal',o:'Selesai'},
+ {id:'v1',x:90,y:370,ic:'clock',trig:1,l:'Jadwal Virda',s:'06:19 WIB',ty:'Schedule Trigger',p:'Setiap hari 06:19 WIB\nTerjadwal sampai 31 Jan 2027',o:'Tanpa approval'},
+ {id:'v2',x:260,y:370,ic:'img',l:'Album Virda',s:'caption tetap',ty:'Set',p:'Caption persis dari pemilik\nVideo pijat, foto bidan, 5 slide poster',o:'Album 7 media'},
+ {id:'v3',x:430,y:370,ic:'up',l:'Unggah @bidanvirdaa',s:'Repliz',ty:'HTTP Request',p:'Akun Threads @bidanvirdaa',o:'Posting jam 06:19'}
+];
+const E=[['t1','n2'],['n2','n3'],['n3','n4','lulus'],['n4','n5'],['n5','n6','Approve'],['n6','n7'],['n7','n8'],['v1','v2'],['v2','v3'],
+ ['n3','n2','gagal','loop1'],['n5','n2','Revisi','loop2']];
+
+const $=id=>document.getElementById(id);
+const st=$('stage');
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+let svg='<svg class="edges" width="1340" height="480">';
+E.forEach((e,i)=>{const a=by[e[0]],b=by[e[1]];let d;
+ if(!e[3]){const x1=a.x+32,x2=b.x-32,m=(x1+x2)/2;d=`M${x1} ${a.y}C${m} ${a.y} ${m} ${b.y} ${x2} ${b.y}`}
+ else{const y=e[3]=='loop1'?235:290,x1=a.x+(e[3]=='loop1'?-14:0),x2=b.x+(e[3]=='loop1'?14:0);d=`M${x1} ${a.y+32}V${y}H${x2}V${b.y+32}`}
+ svg+=`<path class="edge" id="e${i}" d="${d}"/>`});
+svg+='</svg>';let h=svg;
+N.forEach(n=>{h+=`<button type="button" class="node${n.trig?' trig':''}" id="${n.id}" style="left:${n.x}px;top:${n.y}px" aria-label="${n.l}"><svg viewBox="0 0 24 24">${IC[n.ic]}</svg><span class="ck"><svg viewBox="0 0 24 24">${IC.chk}</svg></span></button><div class="lab" style="left:${n.x}px;top:${n.y+42}px">${n.l}<small>${n.s}</small></div>`});
+st.innerHTML=h;
+const AK={auzanhasfi:'@auzanhasfi',auzan_hasfi:'@auzan_hasfi','edugamelabs.id':'@edugamelabs.id'};
+let mode='jadwal',curRun=null,es=null,prev=null;
+function resetViz(){document.querySelectorAll('.node').forEach(b=>b.classList.remove('done','run','wait','err'));document.querySelectorAll('.edge').forEach(p=>p.classList.remove('on','run'));prev=null}
+function logLine(t,c){const l=$('log');if(l.dataset.empty!=='0'){l.textContent='';l.dataset.empty='0'}const s=document.createElement('div');if(c)s.className=c;s.textContent=t;l.appendChild(s);l.scrollTop=l.scrollHeight}
+function onEvent(e){
+ if(e.node==='sys'){logLine('['+e.status+'] '+e.msg,e.msg==='selesai'?'o':'e');$('gate').classList.remove('on');return}
+ const b=$(e.node);if(!b)return;
+ b.classList.remove('run','wait','err','done');
+ try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}
+ if(e.status==='run')b.classList.add('run');else if(e.status==='wait'){b.classList.add('wait');$('gate').classList.add('on')}else if(e.status==='err')b.classList.add('err');else{b.classList.add('done');$('gate').classList.remove('on')}
+ if(e.status==='ok'&&prev&&prev!==e.node){const k=E.findIndex(x=>!x[3]&&x[0]===prev&&x[1]===e.node);if(k>=0)$('e'+k).classList.add('on')}
+ if(e.status==='ok')prev=e.node;
+ logLine(e.node+' · '+e.status+' · '+e.msg,e.status==='err'?'e':e.status==='ok'?'o':e.status==='wait'?'w':'');
+}
+function follow(id){if(es)es.close();resetViz();$('log').dataset.empty='1';$('log').textContent='';curRun=id;es=new EventSource('/api/runs/'+id+'/stream');es.onmessage=m=>{const e=JSON.parse(m.data);onEvent(e);if(e.node==='sys')es.close()}}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+async function jalankan(workflow,akun,m){const r=await post('/api/run',{workflow,akun,mode:m});if(r.id)follow(r.id);else logLine('Gagal: '+r.error,'e')}
+$('ap').onclick=()=>post('/api/runs/'+curRun+'/decision',{keputusan:'approve'});
+$('rv').onclick=()=>post('/api/runs/'+curRun+'/decision',{keputusan:'revisi'});
+async function render(){
+ const c=$('ctl');
+ if(mode==='klik'){c.innerHTML='<div class="row">'+Object.keys(AK).map(k=>`<button class="btn p" type="button" data-w="thread" data-a="${k}">Jalankan ${AK[k]}</button>`).join('')+'<button class="btn p" type="button" data-w="virda">Jalankan Virda</button></div>'}
+ else if(mode==='chat'){c.innerHTML='<div class="chat" id="chat"><div class="bub">Ketik perintah, misalnya "jalankan thread @auzanhasfi".</div></div><div class="row"><input type="text" id="msg" aria-label="Pesan" placeholder="jalankan thread @edugamelabs.id"><button class="btn p" id="send" type="button">Kirim</button></div>';
+  const send=async()=>{const t=$('msg').value.trim();if(!t)return;$('msg').value='';const ch=$('chat');ch.insertAdjacentHTML('beforeend','<div class="bub me"></div>');ch.lastChild.textContent=t;const r=await post('/api/chat',{text:t});ch.insertAdjacentHTML('beforeend','<div class="bub"></div>');ch.lastChild.textContent=r.reply;ch.scrollTop=ch.scrollHeight;if(r.id)follow(r.id)};
+  $('send').onclick=send;$('msg').onkeydown=e=>{if(e.key==='Enter')send()}}
+ else{const J=await (await fetch('/api/jadwal')).json();c.innerHTML=J.map(j=>`<div class="jd"><div>${j.nama}<br><small>${j.jam.join(' · ')} WIB</small></div><button class="btn" type="button" data-t="${j.id}">${j.aktif?'Aktif':'Mati'}</button></div>`).join('')+'<div class="row" style="margin-top:6px"><button class="btn p" type="button" data-sim="1">Simulasikan jam tiba</button></div><small class="mono" style="color:var(--mute)">Jadwal sungguhan memicu otomatis tanpa approval kamu. Simulasi memakai jalur yang sama.</small>'}
+}
+$('ctl').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w)jalankan(b.dataset.w,b.dataset.a,'klik');
+ if(b.dataset.t){await post('/api/jadwal/toggle',{id:b.dataset.t});render()}
+ if(b.dataset.sim){const J=await (await fetch('/api/jadwal')).json();const j=J.find(x=>x.aktif);if(j){const r=await post('/api/run',{workflow:j.workflow,akun:j.akun,mode:'jadwal',auto:true});follow(r.id)}}});
+document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+fetch('/api/health').then(r=>r.json()).then(h=>{$('live').textContent=h.live?'LIVE':'Mode uji: tidak memposting'}).catch(()=>{$('live').textContent='server mati'});
+render();
+</script></body></html>
