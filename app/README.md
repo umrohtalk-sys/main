@@ -14,7 +14,7 @@ PORT=8787 node app/test/e2e.js                               # tes browser untuk
 - **Mode uji secara bawaan.** Tidak ada yang diposting atau dikirim ke Telegram/Repliz kecuali `LIVE=1`. Langkah baca (filter `cek_thread.py`, status Repliz) berjalan sungguhan.
 - **Thread selalu menunggu Approve.** Hanya Virda (SOP 17d) yang berjalan otomatis. Tanpa jawaban 30 menit (`APPROVAL_TIMEOUT_MS`) = dibatalkan, tidak ada yang diunggah.
 - **Login:** isi `APP_PASSWORD` untuk mewajibkan kata sandi (blokir 15 menit setelah 5 salah). `LIVE=1` tanpa `APP_PASSWORD` menolak start. Server hanya mendengar di 127.0.0.1 kecuali `HOST` diubah.
-- **Telegram:** isi `TG_TOKEN` dan `TG_CHAT`. Tombol dari chat lain diabaikan. Pemasangan di server: lihat `deploy/PANDUAN-HETZNER.md`.
+- **Telegram:** isi `TG_TOKEN` dan `TG_CHAT`. Tombol dari chat lain diabaikan. Pemasangan di server: lihat `deploy/PANDUAN-HOSTINGER.md`.
 - Kunci (Repliz, Telegram, Anthropic) hanya lewat environment variable/secret host, tidak pernah di file.
 
 ## Keputusan hosting (riset 3 Des 2026, diperiksa ke dokumen resmi)

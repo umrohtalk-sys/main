@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pasang app/ di server Ubuntu 24.04 (Hetzner). Jalankan sebagai root SEKALI, dari folder repo yang sudah disalin ke /opt/edugame.
+# Pasang app/ di server Ubuntu 24.04 (Hostinger VPS). Jalankan sebagai root SEKALI, dari folder repo yang sudah disalin ke /opt/edugame.
 # Tidak membuka port web ke internet: akses lewat terowongan SSH.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Jalankan sebagai root"; exit 1; }
