@@ -1,6 +1,7 @@
 // Mesin workflow: tiap langkah mengeluarkan event {node,status,msg}. Default DRY-RUN: tidak ada yang diposting atau dikirim.
 // Langkah yang membaca (filter cek, status Repliz) dijalankan sungguhan. Aktifkan LIVE=1 hanya setelah semua tes lulus.
 const { spawn } = require('child_process');
+const tg = require('./telegram');
 const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const LIVE = process.env.LIVE === '1';
@@ -49,8 +50,11 @@ const WORKFLOWS = {
       if (!hasil || hasil[1] !== 'LULUS') { emit('n3', 'err', 'Filter GAGAL:\n' + c.out.split('\n').filter(l => /GAGAL/.test(l)).join('\n')); return 'gagal'; }
       emit('n3', 'ok', 'Filter LULUS. ' + (c.out.match(/Link preview .*/) || [''])[0]);
       emit('n4', 'run', 'Mengirim pratinjau ke Telegram');
-      await sleep(300);
-      emit('n4', 'ok', 'Pratinjau siap (mode uji: tidak dikirim ke Telegram sungguhan)\n' + d.posts[0].split('\n')[0]);
+      const ringkas = `Thread ${AKUN[akun]} · ${d.jadwal_wib} WIB\nGame: ${d.game}\nFilter: LULUS\n\n${d.posts[0]}`;
+      if (tg.aktif()) {
+        try { await tg.kirimApprove(ctx.id, ringkas); emit('n4', 'ok', 'Pratinjau dikirim ke Telegram\n' + d.posts[0].split('\n')[0]); }
+        catch (e) { emit('n4', 'err', 'Telegram gagal: ' + e.message); return 'gagal'; }
+      } else { await sleep(300); emit('n4', 'ok', 'Pratinjau siap (mode uji: tidak dikirim ke Telegram sungguhan)\n' + d.posts[0].split('\n')[0]); }
       emit('n5', 'wait', 'Menunggu keputusan: Approve atau Revisi');
       let keputusan = await ctx.decide();
       let putaran = 0;

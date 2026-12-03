@@ -1,0 +1,19 @@
+[Unit]
+Description=EduGame Workflow
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=edugame
+WorkingDirectory=/opt/edugame
+EnvironmentFile=/etc/edugame.env
+ExecStart=/usr/bin/node app/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/edugame /tmp
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target
