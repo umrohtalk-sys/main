@@ -359,3 +359,11 @@ Sebelum dipakai, cek link hidup: `curl -s -o /dev/null -w "%{http_code}" <url>` 
 - **Setiap hari 06:19 WIB** di Threads @bidanvirdaa: caption **persis** "Wargaaa, semangatin aku dongg 🥹❤️ / Aku bidan resign dan sekarang tiap babycare dan Newborn care keliling di Jember / Gak tertarik juga gapapa, pura-pura tanya harga atau bantu tap love aja udah berarti banget buat aku. Siapa tahu dari Threads ada rezeki yang mampir 🥲🫶🏻", tanpa variasi caption.
 - Selalu album 7 media urutan 17c (video, foto bidan gendong, kenalan, tidur pulas, kapan ditunda, testimoni Adnan, wajah kecil).
 - Perintah: `REPLIZ_HELPER=<mcp.py> python3 tools/virda/virda.py harian <YYYY-MM-DD> <n>`. Terjadwal 2 Des 2026 - 31 Jan 2027. **Perpanjang sebelum 31 Jan 2027.**
+
+
+### 17e. Balasan otomatis 1 jam setelah post harian Virda (8 Des 2026)
+
+Setiap post harian 06:19 @bidanvirdaa mendapat balasan otomatis 60 menit kemudian (07:19 WIB), dipasang lewat `replies` + `delay` di Repliz:
+1. "Ini ya mom portofolio jasaku 🥰" + link thread lama https://www.threads.com/@bidanvirdaa/post/DfhHE3VAd0e (Repliz tidak bisa quote di balasan, jadi pakai link).
+2. "Ini ya mom rekomended banget 🥰" + link affiliate Moell (menunggu link dari pemilik; isi `VIRDA_AFFILIATE`, lalu jalankan `perbarui-harian`).
+Perintah: `REPLIZ_HELPER=<mcp.py> VIRDA_AFFILIATE=<link> python3 tools/virda/virda.py perbarui-harian <dari> <sampai>`. Sudah terpasang di 54 jadwal 9 Des 2026 – 31 Jan 2027 (balasan 1).
