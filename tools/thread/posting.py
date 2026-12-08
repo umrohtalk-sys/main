@@ -3,6 +3,7 @@
 Pakai:
   python3 tools/thread/posting.py cek   drafts/thread/<file>.json      # tarik riwayat akun + jalankan pemeriksa
   python3 tools/thread/posting.py kirim drafts/thread/<file>.json      # cek ulang, lalu jadwalkan di Repliz
+  python3 tools/thread/posting.py perbarui drafts/thread/<file>.json   # ganti isi jadwal pending (scheduleId di draf)
   python3 tools/thread/posting.py status <scheduleId>                  # cek hasil setelah tayang
 
 Butuh helper MCP Repliz di luar repo (kunci TIDAK boleh di repo):
@@ -20,7 +21,10 @@ def repliz(tool, args):
     o = subprocess.run(["python3", helper, "repliz", tool, json.dumps(args)], capture_output=True, text=True,
                        cwd=os.path.dirname(helper))
     try: return json.loads(o.stdout)
-    except Exception: sys.exit(f"Repliz error: {o.stdout[-300:]} {o.stderr[-300:]}")
+    except Exception:
+        # update_schedule kadang membalas teks biasa (bukan JSON) walau berhasil
+        if o.returncode == 0 and "error" not in o.stdout.lower(): return {"raw": o.stdout.strip()[:300]}
+        sys.exit(f"Repliz error: {o.stdout[-300:]} {o.stderr[-300:]}")
 
 def riwayat(akun_id):
     d = repliz("repliz_list_content", {"accountId": akun_id})
@@ -51,6 +55,24 @@ def kirim(path):
     print("TERJADWAL", d["akun"], d["jadwal_wib"], "WIB", res)
     d["scheduleId"] = res.get("scheduleId"); json.dump(d, open(path, "w"), ensure_ascii=False, indent=1)
 
+def perbarui(path):
+    """Ganti isi jadwal yang MASIH pending (scheduleId di draf) dengan isi draf, setelah lulus cek."""
+    if cek(path) != 0: sys.exit("Draf GAGAL cek. Perbaiki dulu, tidak diperbarui.")
+    d = json.load(open(path)); sid = d.get("scheduleId") or d.get("ganti_scheduleId")
+    if not sid: sys.exit("Draf belum punya scheduleId/ganti_scheduleId. Pakai 'kirim'.")
+    lama = repliz("repliz_get_schedule", {"scheduleId": sid})
+    if lama.get("status") != "pending": sys.exit(f"Jadwal {sid} berstatus {lama.get('status')}, tidak bisa diganti.")
+    t = datetime.datetime.strptime(d["jadwal_wib"], "%Y-%m-%d %H:%M") - datetime.timedelta(hours=7)
+    replies = []
+    for i, p in enumerate(d["posts"][1:], start=1):
+        r = {"type": "text", "description": p, "delay": 0}
+        if i == 3: r["textAttachment"] = {"text": d["prompt"], "link": ""}
+        replies.append(r)
+    res = repliz("repliz_update_schedule", {"scheduleId": sid, "type": "text", "topic": AKUN[d["akun"]]["topic"],
+                 "description": d["posts"][0], "scheduleAt": t.strftime("%Y-%m-%dT%H:%M:00.000Z"), "replies": replies})
+    print("DIPERBARUI", d["akun"], d["jadwal_wib"], "WIB", sid, str(res)[:200])
+    d["scheduleId"] = sid; json.dump(d, open(path, "w"), ensure_ascii=False, indent=1)
+
 def status(sid):
     d = repliz("repliz_get_schedule", {"scheduleId": sid})
     rs = [r.get("status") for r in d.get("replies", [])]
@@ -60,4 +82,4 @@ def status(sid):
 
 if __name__ == "__main__":
     cmd, arg = sys.argv[1], sys.argv[2]
-    {"cek": lambda: sys.exit(cek(arg)), "kirim": lambda: kirim(arg), "status": lambda: status(arg)}[cmd]()
+    {"cek": lambda: sys.exit(cek(arg)), "kirim": lambda: kirim(arg), "perbarui": lambda: perbarui(arg), "status": lambda: status(arg)}[cmd]()

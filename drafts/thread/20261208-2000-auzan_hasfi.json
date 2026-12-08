@@ -7,13 +7,13 @@
  "posts": [
   "Jangan sekadar minta AI \"buatkan game Matematik\".\n\nCuba 5 prompt ini untuk hasilkan game macam Mobile Legends yang buat murid sanggup jawab soalan demi Ultimate.",
   "1. Prompt rangka game\n\n\"Bina game MOBA main sendiri untuk [Tahun 6], topik [Peratus]. Satu fail HTML. Murid pilih satu daripada 6 hero, tolak minion dan runtuhkan menara. Tiada hero musuh.\"\n\nTiada hero musuh, jadi murid lemah pun boleh menang.",
-  "2. Prompt soalan jadi senjata\n\n\"Tambah butang Soal Gempur: jawab betul, serangan besar ke menara. Kombo 3 jawapan betul buka Ultimate.\"\n\nContoh game yang aku bina guna cara ni:\npreview.edugamelabs.com/kertas-tinta/games/arena-clawd-pro/",
+  "2. Prompt soalan jadi senjata\n\n\"Tambah butang Soal Gempur: jawab betul, serangan besar ke menara. Kombo 3 jawapan betul buka Ultimate.\"\n\nHasilnya game yang murid boleh main terus di telefon, tak perlu download.",
   "3. Prompt naik level\n\n\"Soalan makin susah setiap kali hero naik level. Skrin akhir tunjuk masa, soalan betul, kombo terbaik dan bintang 1 hingga 3.\"\n\nPrompt penuh gabungan 5 langkah ada dalam lampiran bawah ni. Tekan lama, salin, tukar je [kurungan] ikut kelas cikgu.",
   "4. Prompt menu belajar\n\n\"Tambah menu Belajar (nota ringkas), Latihan (ulang soalan yang salah) dan Kemajuan.\"\n\nInilah yang buat game ni bukan sekadar hiburan.",
   "5. Prompt mod kelas\n\n\"Tambah mod 1 lorong atau 3 lorong, mod 2 pasukan bergilir untuk projektor, dan butang senyap bunyi.\"\n\nTampal satu per satu dalam chat yang sama: Claude, Gemini Canvas atau ChatGPT Canvas.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (MOBA, escape room, kuiz, lumba dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nSemua produk dan kelas kami: edugamelabs.com\n\nTersekat kat mana-mana langkah, komen NAK atau tanya je. Aku balas."
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Nak prompt untuk game atau app lain? Komen NAK, aku balas."
  ],
- "scheduleId": "6b17b66efe7e070b1af78e4c"
+ "scheduleId": "6b17b66efe7e070b1af78e4c",
+ "contoh": "preview.edugamelabs.com/kertas-tinta/games/arena-clawd-pro/",
+ "mode": "sharing"
 }

@@ -35,3 +35,9 @@ Aturan:
 2. Perbaikan mekanis: `REPLIZ_HELPER=<mcp.py> python3 tools/thread/perbaiki_pendek.py pending.json --lihat 5` (lihat dulu) lalu `--kirim`. Yang diperbaiki: catatan bocor, CTA mati → link langsung sesuai isi kalimat (Prompt Video → lpvideo, Prompt Generator → lptoolsid, Masterclass → lpindo, mentoring → mentoring1on1, template/game → demoprompt), "Mari/anda/bikin" → gaya akun, hook "Saya cuba ubah X jadi Y guna Z" → "Berhenti minta Z 'buatkan Y' terus.", tambah balasan penutup (galeri + Pro + grup WA), topic akun.
 3. CTA "Komen …" hanya boleh kata kunci yang ada otomasinya: Threads @auzan_hasfi = TOOLS & NAK. Akun lain: tulis link langsung.
 4. Setiap pagi: cek post yang tayang hari itu, tulis ulang hook lemah ("Dulu saya…", "Saya bina game X tanpa…") secara manual kalau sempat.
+
+## Mode sharing + link otomatis saat FYP (8 Des 2026)
+
+- Draf: `"mode": "sharing"`, `"contoh": "preview.edugamelabs.com/..."`, 6–9 post bernomor, tanpa link. Cek tetap `posting.py cek` sampai LULUS.
+- Jadwal yang masih pending bisa diganti isinya: `posting.py perbarui drafts/thread/<file>.json` (pakai `scheduleId` di draf).
+- Pemantau: `REPLIZ_HELPER=<mcp.py> python3 tools/thread/fyp_link.py` tiap jam (`--coba` = laporan saja). Ambang views ada di `AMBANG` dalam skrip. Hasil dicatat di draf (`link_fyp`).

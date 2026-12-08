@@ -7,13 +7,13 @@
  "posts": [
   "CIKGU-CIKGU YANG NAK MURID SENDIRI MINTA MAIN MATEMATIK BOLEH CUBA CARA INI.\n\nTak perlu pandai coding. Bina game blok macam Roblox guna Claude atau Gemini, step by step kat bawah.",
   "1. Kenapa aku buat\n\nMurid Tahun 4 aku, sebut je Roblox terus mata bersinar. Sebut sifir, terus menguap.\n\nJadi aku bina dunia blok 3D sendiri. Ada Obby, Menara Lava, Tycoon. Nak lompat ke platform seterusnya, jawab soalan dulu.\n\nSekarang diorang yang minta, \"Cikgu, buka Dunia Clawd lagi!\"",
-  "2. Cuba main dulu\n\nPilih avatar, masuk Obby atau Menara Lava, kumpul syiling dan lencana. Setiap checkpoint ada soalan matematik.\n\npreview.edugamelabs.com/kertas-tinta/games/dunia-clawd/",
+  "2. Macam mana game ni jalan\n\nPilih avatar, masuk Obby atau Menara Lava, kumpul syiling dan lencana. Setiap checkpoint ada soalan matematik.",
   "3. Salin prompt\n\nPrompt penuh ada dalam lampiran bawah ni. Tekan lama, salin semua.\n\nTukar je bahagian dalam [kurungan] ikut kelas korang. Contoh [Tahun 4] jadi [Tahun 2], topik [Darab dan bahagi] jadi [Tambah dan tolak].",
-  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka gemini.google.com, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka chatgpt.com, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
+  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka Claude, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka Gemini, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka ChatGPT, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
   "5. Baiki, lepas tu bawa masuk kelas\n\nKalau ada yang tak kena, taip je dalam chat sama:\n\"Platform terlalu jauh untuk Tahun 2\"\n\"Tambah dunia baharu: Menara Ais\"\n\nDah ok, hantar link kat grup WhatsApp kelas. Murid main kat telefon, tak perlu download.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (obby, tycoon, kuiz, lumba dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nTersekat kat mana-mana langkah, komen je. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Tersekat kat mana-mana langkah, komen je. Aku balas."
  ],
- "ganti_scheduleId": "6b0c9f221caba614040ee442"
+ "ganti_scheduleId": "6b0c9f221caba614040ee442",
+ "contoh": "preview.edugamelabs.com/kertas-tinta/games/dunia-clawd/",
+ "mode": "sharing"
 }

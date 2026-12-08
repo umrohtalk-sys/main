@@ -59,9 +59,18 @@ def main():
         print("GAGAL: akun tidak dikenal:", akun); sys.exit(1)
     bhs = AKUN[akun]["bahasa"]; P = d.get("posts", []); prompt = d.get("prompt", "")
 
+    # Mode "sharing" (permintaan pemilik 8 Des 2026): thread murni berbagi, TANPA link apa pun.
+    # Link (contoh, galeri, Pro, WA) baru dipasang otomatis sebagai balasan oleh fyp_link.py
+    # kalau post itu masuk FYP (views melewati ambang akun).
+    sharing = d.get("mode") == "sharing"
     # 1. struktur
-    if len(P) != 9: gagal.append(f"Jumlah post {len(P)}, harus 9 (hook + 8 bernomor).")
-    for i, judul in enumerate(JUDUL[bhs], start=1):
+    if sharing:
+        if not 6 <= len(P) <= 9: gagal.append(f"Mode sharing: jumlah post {len(P)}, harus 6–9 (hook + bernomor).")
+        for i in range(1, len(P)):
+            first = P[i].splitlines()[0] if P[i] else ""
+            if not first.startswith(f"{i}. "): gagal.append(f"Post {i+1} harus diawali '{i}. ' (sekarang: '{first[:40]}').")
+    elif len(P) != 9: gagal.append(f"Jumlah post {len(P)}, harus 9 (hook + 8 bernomor).")
+    for i, judul in enumerate([] if sharing else JUDUL[bhs], start=1):
         if i < len(P):
             first = P[i].splitlines()[0] if P[i] else ""
             if not first.startswith(f"{i}. "): gagal.append(f"Post {i+1} harus diawali '{i}. ' (sekarang: '{first[:40]}').")
@@ -89,12 +98,26 @@ def main():
     semua = "\n".join(P)
     em = EMOJI.findall(semua)
     if len(em) > 2: gagal.append(f"Emoji {len(em)} (maks 2 per thread).")
-    # 4. link wajib di post yang benar
+    # 4. link wajib di post yang benar (mode sharing: justru dilarang ada link)
     L = LINK[bhs]
+    if sharing:
+        for i, p in enumerate(P, start=1):
+            if re.search(r"https?://|www\.|\b[\w-]+\.(?:com|net|app|id|my|link)\b", p.lower()):
+                gagal.append(f"Mode sharing: post {i} berisi link. Link dipasang otomatis saat FYP, bukan di thread.")
+        url = "https://" + (d.get("contoh") or "").removeprefix("https://")
+        if not d.get("contoh") or "preview.edugamelabs.com/" not in url:
+            gagal.append("Mode sharing: isi field 'contoh' dengan link preview (dipakai fyp_link.py).")
+        else:
+            try:
+                code = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20).status
+            except Exception as e:
+                code = getattr(e, "code", str(e))
+            (ok if code == 200 else gagal).append(f"Link contoh (untuk komen FYP) {url} → {code}")
     def ada(idx, s, nama):
+        if sharing: return
         if idx < len(P) and s in P[idx]: ok.append(f"{nama} ada di post {idx+1}")
         else: gagal.append(f"Post {idx+1} harus berisi link {nama}: {s}")
-    if len(P) > 2:
+    if len(P) > 2 and not sharing:
         m = re.search(r"preview\.edugamelabs\.com/[\w/-]+", P[2])
         if not m: gagal.append("Post 3 harus berisi link preview game (preview.edugamelabs.com/...).")
         else:

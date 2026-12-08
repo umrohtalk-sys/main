@@ -7,12 +7,12 @@
  "posts": [
   "Jangan cuma minta AI \"bikinin game kuis sejarah\".\n\nCoba 5 prompt ini untuk bikin game strategi perang kemerdekaan kayak Red Alert, murid jawab soal untuk menang.",
   "1. Prompt kerangka game\n\n\"Buat game strategi real-time untuk [Kelas 5 SD], materi [Perjuangan mempertahankan kemerdekaan 1945–1949]. Satu file HTML. Murid membangun markas, melatih pasukan, dan mempertahankan kota.\"\n\nSejarah jadi pengalaman, bukan hafalan.",
-  "2. Prompt soal jadi sumber daya\n\n\"Tiap jawaban benar memberi logistik untuk melatih pasukan. Soal campuran sejarah dan matematika. Salah, tampilkan jawaban dan fakta singkatnya.\"\n\nContoh game yang aku bikin pakai cara ini:\npreview.edugamelabs.com/kertas-tinta/games/siaga-merdeka/",
+  "2. Prompt soal jadi sumber daya\n\n\"Tiap jawaban benar memberi logistik untuk melatih pasukan. Soal campuran sejarah dan matematika. Salah, tampilkan jawaban dan fakta singkatnya.\"\n\nHasilnya game yang bisa langsung dimainkan murid di HP, nggak perlu download.",
   "3. Prompt misi sejarah\n\n\"Buat 5 misi berurutan sesuai peristiwa: Surabaya, Ambarawa, Bandung Lautan Api, Agresi Militer, Serangan Umum 1 Maret. Tiap misi dibuka dengan fakta singkat.\"\n\nPrompt lengkap gabungan 5 langkah ada di lampiran bawah ini. Tekan lama, salin, ganti aja [kurung] sesuai kelas kalian.",
   "4. Prompt tampilan dan kendali\n\n\"Peta dari atas, warna hangat, pasukan digambar sederhana. Ketuk untuk memilih dan memindahkan pasukan di HP. Efek suara pakai Web Audio API.\"\n\nTanpa gambar dari internet, semua digambar kode.",
   "5. Prompt mode kelas\n\n\"Tambah mode 2 tim gantian untuk proyektor, skor tim di atas layar, dan level Mudah serta Sulit.\"\n\nTempel satu per satu di chat yang sama: Claude, Gemini Canvas, atau ChatGPT Canvas.",
-  "6. Mau prompt game lain?\n\nAku punya galeri prompt gratis. Ada game dan aplikasi yang bisa langsung dimainkan dan disalin promptnya.\ndemoprompt.edugamelabs.com/id\n\nPanduan step by step (ada layar bergerak):\ndocs.edugamelabs.com/membuat-game-edukasi",
-  "7. Kenapa banyak guru ambil yang Pro\n\nGaleri gratis itu cuma sebagian. Di Pro ada Prompt Generator:\n\n- Pilih jenis game atau aplikasi (strategi, escape room, kuis, MOBA dan banyak lagi)\n- Isi mapel, kelas, dan materi\n- Prompt panjang kayak tadi langsung jadi, tinggal salin\n\nSemua template terbuka, ada panduan sampai bisa jual.\nlptoolsid.edugamelabs.com/id/",
-  "8. Mau belajar bareng?\n\nGabung grup WhatsApp komunitas kami, gratis. Banyak guru saling share game dan tanya-tanya di sana.\n\nchat.whatsapp.com/I9TMY7nm3CU1afwM34jcDm\n\nMentok di langkah mana pun, komen aja. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
- ]
+  "6. Selamat mencoba\n\nSimpan thread ini dulu biar gampang dicari. Mentok di langkah mana pun, komen aja. Aku balas."
+ ],
+ "contoh": "preview.edugamelabs.com/kertas-tinta/games/siaga-merdeka/",
+ "mode": "sharing"
 }

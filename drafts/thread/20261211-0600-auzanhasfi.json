@@ -7,13 +7,13 @@
  "posts": [
   "CIKGU-CIKGU YANG NAK MURID HAFAL SIFIR SAMBIL BERTARUNG BOLEH CUBA CARA INI.\n\nTak perlu latih tubi yang sama setiap hari. Buat game kad macam Clash Royale, prompt percuma kat bawah.",
   "1. Kenapa aku buat\n\nMurid Tahun 5 aku boleh hafal semua kad Clash Royale, tapi sifir 7 tak lekat-lekat.\n\nJadi aku buat arena sendiri. Pasang pasukan Clawd, runtuhkan menara Raja Comot. Eliksir habis? Jawab soalan untuk tambah.\n\nSekarang rehat pun diorang main, sambil kira.",
-  "2. Cuba main dulu\n\nArena 3 minit, dua lorong, menara kiri kanan dan menara raja. Seret kad ke arena, jawab soalan untuk eliksir tambahan.\n\npreview.edugamelabs.com/kertas-tinta/games/mahkota-clawd/",
+  "2. Macam mana game ni jalan\n\nArena 3 minit, dua lorong, menara kiri kanan dan menara raja. Seret kad ke arena, jawab soalan untuk eliksir tambahan.",
   "3. Salin prompt\n\nPrompt penuh ada dalam lampiran bawah ni. Tekan lama, salin semua.\n\nTukar je bahagian dalam [kurungan] ikut kelas korang. Contoh [Tahun 5] jadi [Tahun 3], topik [Sifir 6 hingga 9] jadi [Pecahan].",
-  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka gemini.google.com, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka chatgpt.com, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
+  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka Claude, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka Gemini, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka ChatGPT, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
   "5. Baiki, lepas tu bawa masuk kelas\n\nKalau ada yang tak kena, taip je dalam chat sama:\n\"Lawan terlalu kuat untuk Tahun 3\"\n\"Tambah kad baharu: pemanah\"\n\nDah ok, hantar link kat grup WhatsApp kelas. Murid main kat telefon, tak perlu download.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (kad arena, escape room, kuiz, MOBA dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nTersekat kat mana-mana langkah, komen je. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Tersekat kat mana-mana langkah, komen je. Aku balas."
  ],
- "ganti_scheduleId": "6b0c9f531c8d512bc1f24f63"
+ "ganti_scheduleId": "6b0c9f531c8d512bc1f24f63",
+ "contoh": "preview.edugamelabs.com/kertas-tinta/games/mahkota-clawd/",
+ "mode": "sharing"
 }

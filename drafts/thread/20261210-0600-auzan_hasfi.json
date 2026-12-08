@@ -7,13 +7,13 @@
  "posts": [
   "CIKGU-CIKGU YANG NAK SATU KELAS BERSORAK MASA MATEMATIK BOLEH CUBA CARA INI.\n\nTak perlu hadiah. Bina game macam Plants vs Zombies dengan satu prompt, step by step kat bawah.",
   "1. Kenapa aku buat\n\nMurid Tahun 3 aku memang suka zombi. Kartun zombi, game zombi, lukisan pun zombi.\n\nJadi aku buat kebun. Tanam pasukan Clawd, hadang zombi Comot yang lucu. Matahari tak cukup? Jawab soalan, dapat matahari tambahan.\n\nTak ada yang takut, semua ketawa.",
-  "2. Cuba main dulu\n\nKebun 5 lorong, tanam Clawd penembak dan penghadang. Zombi Comot datang berombak, soalan bagi matahari tambahan.\n\npreview.edugamelabs.com/kertas-tinta/games/clawd-vs-zombi/",
+  "2. Macam mana game ni jalan\n\nKebun 5 lorong, tanam Clawd penembak dan penghadang. Zombi Comot datang berombak, soalan bagi matahari tambahan.",
   "3. Salin prompt\n\nPrompt penuh ada dalam lampiran bawah ni. Tekan lama, salin semua.\n\nTukar je bahagian dalam [kurungan] ikut kelas cikgu. Contoh [Tahun 3] jadi [Tahun 1], topik [Darab] jadi [Nombor hingga 100].",
-  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka gemini.google.com, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka chatgpt.com, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
+  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka Claude, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka Gemini, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka ChatGPT, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
   "5. Baiki, lepas tu bawa masuk kelas\n\nTip yang ramai tak tahu, taip dalam chat yang sama:\n\"Tambah ombak bos di hujung, zombi besar yang perlu 3 soalan.\"\n\nBuka kat projektor, satu kelas tolong pilih tempat tanam. Kalau ada telefon, hantar link kat grup WhatsApp kelas.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (pertahanan kebun, escape room, kuiz, MOBA dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nSemua produk dan kelas kami: edugamelabs.com\n\nTersekat kat mana-mana langkah, komen NAK atau tanya je. Aku balas."
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Nak prompt untuk game atau app lain? Komen NAK, aku balas."
  ],
- "ganti_scheduleId": "6b0c9f371c8d512bc1f24a8d"
+ "ganti_scheduleId": "6b0c9f371c8d512bc1f24a8d",
+ "contoh": "preview.edugamelabs.com/kertas-tinta/games/clawd-vs-zombi/",
+ "mode": "sharing"
 }

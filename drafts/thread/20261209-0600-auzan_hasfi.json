@@ -7,13 +7,13 @@
  "posts": [
   "CIKGU PENDIDIKAN KHAS YANG NAK APP MATEMATIK IKUT TAHAP SETIAP MURID BOLEH CUBA CARA INI.\n\nTak perlu buat lembaran berbeza satu per satu. Bina app sendiri guna Claude atau Gemini, step by step kat bawah.",
   "1. Kenapa aku buat\n\nDalam kelas PPKI, setiap murid tahap lain. Aina baru kenal nombor 1 hingga 5, kawan sebelah dah boleh tambah.\n\nJadi aku bina app. Cikgu daftar murid, tetapkan aras setiap seorang. Soalan dibaca kuat, setiap konsep ada bahan maujud di skrin.\n\nAina sekarang tekan sendiri, tak tunggu aku.",
-  "2. Cuba main dulu\n\n12 modul matematik konkrit, lab bahan maujud, kuiz tiga aras, suara Bahasa Melayu, panel guru dan laporan murid.\n\npreview.edugamelabs.com/app/juara-aina/",
+  "2. Macam mana app ni jalan\n\n12 modul matematik konkrit, lab bahan maujud, kuiz tiga aras, suara Bahasa Melayu, panel guru dan laporan murid.",
   "3. Salin prompt\n\nPrompt penuh ada dalam lampiran bawah ni. Tekan lama, salin semua.\n\nTukar je bahagian dalam [kurungan] ikut kelas cikgu. Contoh [PPKI Tahap 1] jadi [PPKI Tahap 2], topik [Nombor hingga 20] jadi [Wang].",
-  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka gemini.google.com, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka chatgpt.com, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
+  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka Claude, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka Gemini, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka ChatGPT, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
   "5. Baiki, lepas tu bawa masuk kelas\n\nTip yang ramai tak tahu, taip dalam chat yang sama:\n\"Tambah ganjaran pelekat bila murid betul 3 kali berturut-turut.\"\n\nBuka kat tablet atau laptop kelas. Setiap murid log masuk nama sendiri, app ingat aras masing-masing.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (app pendidikan khas, kuiz, escape room, MOBA dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nSemua produk dan kelas kami: edugamelabs.com\n\nTersekat kat mana-mana langkah, komen NAK atau tanya je. Aku balas."
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Nak prompt untuk game atau app lain? Komen NAK, aku balas."
  ],
- "ganti_scheduleId": "6b0c9f1f1c8d512bc1f246f9"
+ "ganti_scheduleId": "6b0c9f1f1c8d512bc1f246f9",
+ "contoh": "preview.edugamelabs.com/app/juara-aina/",
+ "mode": "sharing"
 }

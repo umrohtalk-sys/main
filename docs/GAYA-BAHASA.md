@@ -159,3 +159,10 @@ Hook post 1 boleh panjang (maks 500 karakter, 9 baris) dengan urutan:
 5. "*Disclaimer: Step ni panjang, tapi aku janji berbaloi." (ID: "…worth it.")
 Isi di bawahnya tetap pola ketagih 8 post bernomor, dengan galeri, Pro, grup WA, dan website edugamelabs.com di post terakhir. `cek_thread.py` mengenali gaya ini dari kata "Disclaimer".
 Semua thread baru dikirim dulu ke Telegram pemilik untuk APPROVE sebelum dijadwalkan.
+
+## Thread murni sharing, link saat FYP (aturan pemilik 8 Des 2026)
+
+Mulai 8 Des 2026 thread diposting TANPA link apa pun (termasuk preview, galeri, Pro, WhatsApp, claude.ai/gemini.google.com/chatgpt.com: tulis nama aplikasinya saja). Isinya murni berbagi: hook, langkah/prompt bernomor, penutup "Selamat mencuba / Selamat mencoba" + ajakan simpan dan komen.
+- Draf memakai `"mode": "sharing"` dan field `"contoh"` (link preview game/app). `cek_thread.py` menggagalkan draf sharing yang masih berisi link.
+- Link dipasang otomatis oleh `tools/thread/fyp_link.py`: kalau views post melewati ambang akun (@auzanhasfi 1.000, @auzan_hasfi 3.000, @edugamelabs.id 500), akun membalas post-nya sendiri dengan link contoh + galeri + Pro + grup WA + edugamelabs.com. Sekali per post.
+- @auzan_hasfi tetap boleh menutup dengan "Komen NAK" (otomasi NAK membalas link di komentar, bukan di thread).

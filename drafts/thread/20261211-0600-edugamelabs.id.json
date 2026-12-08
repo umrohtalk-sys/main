@@ -7,13 +7,13 @@
  "posts": [
   "GURU-GURU YANG MAU MURID PAHAM UANG KEMBALIAN BISA COBA CARA INI.\n\nNggak perlu main warung-warungan pakai uang mainan. Bikin app simulasi warung pakai Claude atau Gemini, step by step di bawah.",
   "1. Kenapa aku bikin\n\nMurid kelas 4 aku jago soal pengurangan di buku. Begitu disuruh hitung kembalian Rp20.000, bingung.\n\nJadi aku bikin app warung. Pelanggan datang, ambil barang, terima uang, kasih kembalian sebelum kesabaran pelanggan habis.\n\nSekarang mereka rebutan jadi penjaga warung tercepat.",
-  "2. Coba main dulu\n\nLayani pelanggan, ambil barang yang dipesan, terima uang, beri kembalian yang pas. Bisa pilih Rupiah atau Ringgit.\n\npreview.edugamelabs.com/app/kedai-pantas/",
+  "2. Cara pakai aplikasinya\n\nLayani pelanggan, ambil barang yang dipesan, terima uang, beri kembalian yang pas. Bisa pilih Rupiah atau Ringgit.",
   "3. Salin prompt\n\nPrompt lengkapnya ada di lampiran bawah ini. Tekan lama, salin semua.\n\nGanti aja bagian dalam [kurung] sesuai kelas kalian. Contoh [Kelas 4 SD] jadi [Kelas 6 SD], materi [Uang kembalian] jadi [Diskon dan persen].",
-  "4. Tempel ke AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tempel prompt, Enter. Game muncul di panel kanan (Artifact). Klik Publish, Copy link.\n\nGemini: buka gemini.google.com, klik Tools, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.\n\nChatGPT: buka chatgpt.com, klik +, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.",
+  "4. Tempel ke AI (pilih satu)\n\nClaude: buka Claude, New chat, tempel prompt, Enter. Game muncul di panel kanan (Artifact). Klik Publish, Copy link.\n\nGemini: buka Gemini, klik Tools, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.\n\nChatGPT: buka ChatGPT, klik +, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.",
   "5. Perbaiki, terus bawa ke kelas\n\nKalau ada yang kurang pas, ketik aja di chat yang sama:\n\"Pelanggan terlalu cepat marah buat kelas 3\"\n\"Tambah hari diskon 10%\"\n\nUdah oke, buka di proyektor. Murid gantian jadi kasir, teman-teman bantu hitung.",
-  "6. Mau prompt game lain?\n\nAku punya galeri prompt gratis. Ada game dan aplikasi yang bisa langsung dimainkan dan disalin promptnya.\ndemoprompt.edugamelabs.com/id\n\nPanduan step by step (ada layar bergerak):\ndocs.edugamelabs.com/membuat-game-edukasi",
-  "7. Kenapa banyak guru ambil yang Pro\n\nGaleri gratis itu cuma sebagian. Di Pro ada Prompt Generator:\n\n- Pilih jenis game atau aplikasi (simulasi warung, kuis, escape room, MOBA dan banyak lagi)\n- Isi mapel, kelas, dan materi\n- Prompt panjang kayak tadi langsung jadi, tinggal salin\n\nSemua template terbuka, ada panduan sampai bisa jual.\nlptoolsid.edugamelabs.com/id/",
-  "8. Mau belajar bareng?\n\nGabung grup WhatsApp komunitas kami, gratis. Banyak guru saling share game dan tanya-tanya di sana.\n\nchat.whatsapp.com/I9TMY7nm3CU1afwM34jcDm\n\nMentok di langkah mana pun, komen aja. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
+  "6. Selamat mencoba\n\nSimpan thread ini dulu biar gampang dicari. Mentok di langkah mana pun, komen aja. Aku balas."
  ],
- "ganti_scheduleId": "6b0c9f52aa0bb10aecb5cfa3"
+ "ganti_scheduleId": "6b0c9f52aa0bb10aecb5cfa3",
+ "contoh": "preview.edugamelabs.com/app/kedai-pantas/",
+ "mode": "sharing"
 }

@@ -7,13 +7,13 @@
  "posts": [
   "CIKGU TAHUN 4 YANG NAK SEMUA TOPIK MATEMATIK DALAM SATU APP BOLEH CUBA CARA INI.\n\nTak perlu beli app mahal. Satu prompt percuma dalam Claude atau Gemini, app bandar matematik siap.",
   "1. Kenapa aku buat\n\nSilibus Matematik Tahun 4 ada 12 topik. Murid aku selalu tanya, \"Cikgu, latihan topik ni kat mana?\"\n\nJadi aku buat satu app. Bandar NomborVille: setiap bangunan satu topik. Habis kuiz, dapat bintang, bandar makin besar, tahap warga naik.\n\nSekarang diorang berlumba siapa paling cepat bina bandar.",
-  "2. Cuba main dulu\n\nMasuk bandar, pilih bangunan, belajar nota ringkas, buka makmal, jawab kuiz. Ada misi harian dan kemajuan disimpan dalam telefon.\n\npreview.edugamelabs.com/app/nomborville/",
+  "2. Macam mana app ni jalan\n\nMasuk bandar, pilih bangunan, belajar nota ringkas, buka makmal, jawab kuiz. Ada misi harian dan kemajuan disimpan dalam telefon.",
   "3. Salin prompt\n\nPrompt penuh ada dalam lampiran bawah ni. Tekan lama, salin semua.\n\nTukar je bahagian dalam [kurungan] ikut kelas korang. Contoh [Tahun 4] jadi [Tahun 6], subjek [Matematik] jadi [Sains].",
-  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka gemini.google.com, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka chatgpt.com, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
+  "4. Tampal dalam AI (pilih satu)\n\nClaude: buka Claude, New chat, tampal prompt, Enter. Game keluar kat panel kanan (Artifact). Tekan Publish, Copy link.\n\nGemini: buka Gemini, tekan Tools, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.\n\nChatGPT: buka ChatGPT, tekan +, pilih Canvas, tampal prompt, Enter. Tekan Preview, lepas tu Share.",
   "5. Baiki, lepas tu bawa masuk kelas\n\nKalau ada yang tak kena, taip je dalam chat sama:\n\"Tambah bangunan baharu untuk topik Data\"\n\"Nota terlalu panjang, ringkaskan jadi 3 poin\"\n\nDah ok, hantar link kat grup WhatsApp kelas. Murid buka kat rumah untuk ulang kaji, tak perlu download.",
-  "6. Nak prompt game lain?\n\nAku ada galeri prompt percuma. Ada game dan apps yang boleh terus main dan salin prompt dia.\ndemoprompt.edugamelabs.com\n\nPanduan langkah demi langkah (ada skrin bergerak):\ndocs.edugamelabs.com/bina-game-pendidikan",
-  "7. Kenapa ramai cikgu ambil yang Pro\n\nGaleri percuma tu cuma sebahagian. Dalam Pro ada Prompt Generator:\n\n- Pilih jenis game atau app (app belajar, kuiz, escape room, MOBA dan banyak lagi)\n- Isi subjek, tahun dan topik\n- Prompt panjang macam tadi terus siap, tinggal salin\n\nSemua template terbuka, ada panduan sampai boleh jual.\nlptoolsid.edugamelabs.com/ms/",
-  "8. Nak belajar sama-sama?\n\nJoin grup WhatsApp komuniti kami, percuma. Ramai cikgu kongsi game dan tanya soalan kat situ.\n\nchat.whatsapp.com/KzZo7lCMKNuIZ79rBMScxX\n\nTersekat kat mana-mana langkah, komen je. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
+  "6. Selamat mencuba\n\nSimpan thread ni dulu supaya senang cari nanti. Tersekat kat mana-mana langkah, komen je. Aku balas."
  ],
- "ganti_scheduleId": "6b0c9f3baa0bb10aecb5cba3"
+ "ganti_scheduleId": "6b0c9f3baa0bb10aecb5cba3",
+ "contoh": "preview.edugamelabs.com/app/nomborville/",
+ "mode": "sharing"
 }

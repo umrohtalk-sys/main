@@ -7,13 +7,13 @@
  "posts": [
   "GURU KELAS 1 YANG MAU APP BELAJAR BERHITUNG DAN MEMBACA SENDIRI BISA COBA CARA INI.\n\nNggak perlu beli aplikasi. Satu prompt gratis di Claude atau Gemini, app langsung jadi.",
   "1. Kenapa aku bikin\n\nOrang tua murid kelas 1 sering tanya, \"Bu, di rumah belajarnya pakai apa?\" Aku bingung jawabnya.\n\nJadi aku bikin app sendiri bareng maskot Si Bulat. 8 modul berhitung dan membaca. Tiap modul ada pelajaran 5 langkah, 10 latihan, lalu kuis.\n\nSekarang orang tua kirim video anaknya main di grup kelas.",
-  "2. Coba main dulu\n\nPilih modul, ikuti pelajaran 5 langkah bareng Si Bulat, kerjakan latihan, lalu kuis akhir. Progres tersimpan di HP.\n\npreview.edugamelabs.com/app/petualangan-si-bulat/",
+  "2. Cara pakai aplikasinya\n\nPilih modul, ikuti pelajaran 5 langkah bareng Si Bulat, kerjakan latihan, lalu kuis akhir. Progres tersimpan di HP.",
   "3. Salin prompt\n\nPrompt lengkapnya ada di lampiran bawah ini. Tekan lama, salin semua.\n\nGanti aja bagian dalam [kurung] sesuai kelas kalian. Contoh [Kelas 1 SD] jadi [Kelas 2 SD], materi [Bilangan 1–20] jadi [Penjumlahan sampai 50].",
-  "4. Tempel ke AI (pilih satu)\n\nClaude: buka claude.ai, New chat, tempel prompt, Enter. Game muncul di panel kanan (Artifact). Klik Publish, Copy link.\n\nGemini: buka gemini.google.com, klik Tools, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.\n\nChatGPT: buka chatgpt.com, klik +, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.",
+  "4. Tempel ke AI (pilih satu)\n\nClaude: buka Claude, New chat, tempel prompt, Enter. Game muncul di panel kanan (Artifact). Klik Publish, Copy link.\n\nGemini: buka Gemini, klik Tools, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.\n\nChatGPT: buka ChatGPT, klik +, pilih Canvas, tempel prompt, Enter. Klik Preview, lalu Share.",
   "5. Perbaiki, terus bawa ke kelas\n\nKalau ada yang kurang pas, ketik aja di chat yang sama:\n\"Tambah suara yang membacakan tiap soal\"\n\"Tambah modul mengenal jam\"\n\nUdah oke, kirim link ke grup WhatsApp orang tua. Anak belajar di rumah, nggak perlu download.",
-  "6. Mau prompt game lain?\n\nAku punya galeri prompt gratis. Ada game dan aplikasi yang bisa langsung dimainkan dan disalin promptnya.\ndemoprompt.edugamelabs.com/id\n\nPanduan step by step (ada layar bergerak):\ndocs.edugamelabs.com/membuat-game-edukasi",
-  "7. Kenapa banyak guru ambil yang Pro\n\nGaleri gratis itu cuma sebagian. Di Pro ada Prompt Generator:\n\n- Pilih jenis game atau aplikasi (app belajar, kuis, escape room, MOBA dan banyak lagi)\n- Isi mapel, kelas, dan materi\n- Prompt panjang kayak tadi langsung jadi, tinggal salin\n\nSemua template terbuka, ada panduan sampai bisa jual.\nlptoolsid.edugamelabs.com/id/",
-  "8. Mau belajar bareng?\n\nGabung grup WhatsApp komunitas kami, gratis. Banyak guru saling share game dan tanya-tanya di sana.\n\nchat.whatsapp.com/I9TMY7nm3CU1afwM34jcDm\n\nMentok di langkah mana pun, komen aja. Aku balas.\n\nSemua produk dan kelas kami: edugamelabs.com"
+  "6. Selamat mencoba\n\nSimpan thread ini dulu biar gampang dicari. Mentok di langkah mana pun, komen aja. Aku balas."
  ],
- "ganti_scheduleId": "6b0c9f39aa0bb10aecb5cb47"
+ "ganti_scheduleId": "6b0c9f39aa0bb10aecb5cb47",
+ "contoh": "preview.edugamelabs.com/app/petualangan-si-bulat/",
+ "mode": "sharing"
 }
