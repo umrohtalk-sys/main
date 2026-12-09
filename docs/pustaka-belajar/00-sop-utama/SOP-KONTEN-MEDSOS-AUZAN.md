@@ -365,5 +365,5 @@ Sebelum dipakai, cek link hidup: `curl -s -o /dev/null -w "%{http_code}" <url>` 
 
 Setiap post harian 06:19 @bidanvirdaa mendapat balasan otomatis 60 menit kemudian (07:19 WIB), dipasang lewat `replies` + `delay` di Repliz:
 1. "Ini ya mom portofolio jasaku 🥰" + link thread lama https://www.threads.com/@bidanvirdaa/post/DfhHE3VAd0e (Repliz tidak bisa quote di balasan, jadi pakai link).
-2. "Ini ya mom rekomended banget 🥰" + link affiliate Moell (menunggu link dari pemilik; isi `VIRDA_AFFILIATE`, lalu jalankan `perbarui-harian`).
-Perintah: `REPLIZ_HELPER=<mcp.py> VIRDA_AFFILIATE=<link> python3 tools/virda/virda.py perbarui-harian <dari> <sampai>`. Sudah terpasang di 54 jadwal 9 Des 2026 – 31 Jan 2027 (balasan 1).
+2. "Ini rekomendasi buat bunda-bunda yang punya bayi ya Bun 🥰 Sudah di-approve Bidan Virda ✨" + https://bidanvirda.edugamelabs.com/affiliate/ (link dari pemilik 9 Des 2026, sudah jadi default di `virda.py`).
+Perintah: `REPLIZ_HELPER=<mcp.py> VIRDA_AFFILIATE=<link> python3 tools/virda/virda.py perbarui-harian <dari> <sampai>`. Sudah terpasang di 54 jadwal 9 Des 2026 – 31 Jan 2027 (balasan 1); balasan 2 terpasang di 53 jadwal 10 Des 2026 – 31 Jan 2027 dan dibalas manual di post 9 Des (DgtK0i4DNrP).

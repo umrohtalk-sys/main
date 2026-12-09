@@ -42,13 +42,14 @@ ORDER_HARIAN = ["selfie", "kenalan", "pulas", "tunda", "adnan", "wajah"]
 # Balasan otomatis 1 jam setelah post harian (aturan pemilik 8 Des 2026). Repliz tidak bisa quote di balasan,
 # jadi thread portofolio lama ditautkan sebagai link. Link affiliate diisi saat pemilik mengirimkannya.
 LINK_PORTOFOLIO = "https://www.threads.com/@bidanvirdaa/post/DfhHE3VAd0e"
-LINK_AFFILIATE = os.environ.get("VIRDA_AFFILIATE", "")   # link affiliate Moell (kosong = balasan affiliate belum dipasang)
+LINK_AFFILIATE = os.environ.get("VIRDA_AFFILIATE", "https://bidanvirda.edugamelabs.com/affiliate/")   # link affiliate Moell (kosong = balasan affiliate belum dipasang)
+TEKS_AFFILIATE = "Ini rekomendasi buat bunda-bunda yang punya bayi ya Bun 🥰 Sudah di-approve Bidan Virda ✨"
 JEDA_BALASAN = 60  # menit setelah post utama
 
 def balasan_harian():
     r = [{"type": "text", "description": f"Ini ya mom portofolio jasaku 🥰\n\n{LINK_PORTOFOLIO}", "delay": JEDA_BALASAN}]
     if LINK_AFFILIATE:
-        r.append({"type": "text", "description": f"Ini ya mom rekomended banget 🥰\n\n{LINK_AFFILIATE}", "delay": JEDA_BALASAN})
+        r.append({"type": "text", "description": f"{TEKS_AFFILIATE}\n\n{LINK_AFFILIATE}", "delay": JEDA_BALASAN})
     return r
 
 def payload_harian(when):
