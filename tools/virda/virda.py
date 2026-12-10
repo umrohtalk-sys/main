@@ -44,10 +44,14 @@ ORDER_HARIAN = ["selfie", "kenalan", "pulas", "tunda", "adnan", "wajah"]
 LINK_PORTOFOLIO = "https://www.threads.com/@bidanvirdaa/post/DfhHE3VAd0e"
 LINK_AFFILIATE = os.environ.get("VIRDA_AFFILIATE", "https://bidanvirda.edugamelabs.com/affiliate/")   # link affiliate Moell (kosong = balasan affiliate belum dipasang)
 TEKS_AFFILIATE = "Ini rekomendasi buat bunda-bunda yang punya bayi ya Bun 🥰 Sudah di-approve Bidan Virda ✨"
-JEDA_BALASAN = 60  # menit setelah post utama
+# Terbukti 10 Des: Repliz menghitung delay tiap balasan dari balasan SEBELUMNYA (bukan dari post
+# utama), padahal validasinya mewajibkan delay tidak turun. Jadi 30 + 30: portofolio ~06:49,
+# affiliate ~07:19 (tepat 1 jam setelah post, sesuai permintaan pemilik).
+JEDA_BALASAN = 30
 
 def balasan_harian():
-    r = [{"type": "text", "description": f"Ini ya mom portofolio jasaku 🥰\n\n{LINK_PORTOFOLIO}", "delay": JEDA_BALASAN}]
+    jeda = JEDA_BALASAN if LINK_AFFILIATE else 60
+    r = [{"type": "text", "description": f"Ini ya mom portofolio jasaku 🥰\n\n{LINK_PORTOFOLIO}", "delay": jeda}]
     if LINK_AFFILIATE:
         r.append({"type": "text", "description": f"{TEKS_AFFILIATE}\n\n{LINK_AFFILIATE}", "delay": JEDA_BALASAN})
     return r
