@@ -1,0 +1,84 @@
+# Pengganti jadwal cloud "Cek thread tiap jam (struktur + link FYP)".
+# Jalan tiap 3 jam di jam aktif WIB (06.50, 09.50, 12.50, 15.50, 18.50, 21.50).
+# Hanya memberi kabar (issue baru + run merah) kalau ada MASALAH atau link FYP dipasang.
+# Secret yang dibutuhkan (Settings > Secrets and variables > Actions):
+#   REPLIZ_ACCESS_KEY, REPLIZ_SECRET_KEY
+# Catatan: GitHub hanya menjalankan jadwal (schedule) dari file ini di branch DEFAULT repo.
+name: Cek thread tayang
+
+on:
+  schedule:
+    - cron: "50 23,2,5,8,11,14 * * *"   # UTC = 06.50-21.50 WIB tiap 3 jam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cek-thread
+  cancel-in-progress: false
+
+env:
+  BRANCH_KONTEN: claude/ai-training-organic-threading-bdsvh0
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH_KONTEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cek struktur thread yang tayang
+        id: tayang
+        env:
+          REPLIZ_ACCESS_KEY: ${{ secrets.REPLIZ_ACCESS_KEY }}
+          REPLIZ_SECRET_KEY: ${{ secrets.REPLIZ_SECRET_KEY }}
+        run: |
+          set +e
+          python3 tools/thread/cek_tayang.py > tayang.txt 2>&1
+          echo "kode=$?" >> "$GITHUB_OUTPUT"
+          cat tayang.txt
+
+      - name: Link otomatis saat FYP
+        id: fyp
+        env:
+          REPLIZ_ACCESS_KEY: ${{ secrets.REPLIZ_ACCESS_KEY }}
+          REPLIZ_SECRET_KEY: ${{ secrets.REPLIZ_SECRET_KEY }}
+        run: |
+          set +e
+          python3 tools/thread/fyp_link.py > fyp.txt 2>&1
+          echo "kode=$?" >> "$GITHUB_OUTPUT"
+          cat fyp.txt
+          if grep -q "LINK DIPASANG" fyp.txt; then echo "dipasang=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Simpan draf yang berubah (link_fyp)
+        if: steps.fyp.outputs.dipasang == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts/thread
+          git diff --cached --quiet || git commit -m "FYP: pasang link otomatis di draf thread"
+          git push origin "HEAD:${BRANCH_KONTEN}"
+
+      - name: Kabari pemilik (issue) kalau ada masalah atau link FYP dipasang
+        if: steps.tayang.outputs.kode != '0' || steps.fyp.outputs.kode != '0' || steps.fyp.outputs.dipasang == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Hasil cek otomatis $(TZ=Asia/Jakarta date '+%d %b %H:%M WIB')"; echo
+            echo '```'; cat tayang.txt; echo; cat fyp.txt; echo '```'
+            echo; echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"; } > laporan.md
+          judul="Cek thread: perlu dilihat ($(TZ=Asia/Jakarta date '+%d %b %H:%M'))"
+          grep -q "LINK DIPASANG" fyp.txt && [ "${{ steps.tayang.outputs.kode }}" = "0" ] && judul="Link FYP dipasang ($(TZ=Asia/Jakarta date '+%d %b %H:%M'))"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$judul" --body-file laporan.md
+
+      - name: Tandai merah kalau ada masalah
+        if: steps.tayang.outputs.kode != '0' || steps.fyp.outputs.kode != '0'
+        run: exit 1

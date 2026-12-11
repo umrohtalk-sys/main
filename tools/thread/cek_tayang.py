@@ -1,9 +1,9 @@
 """Cek thread yang SUDAH TAYANG terhadap naskahnya (permintaan pemilik 8 Des 2026).
 
-Tiap jam (jadwal cloud), untuk tiap akun Threads:
+Tiap 3 jam di jam aktif (GitHub Actions / jadwal cloud), untuk tiap akun Threads:
   1. Ambil jadwal Repliz yang tayang dalam ~26 jam terakhir.
-  2. Status 'error'  -> coba ulang SATU kali (repliz_retry_schedule). Dicatat di file status
-     supaya tidak diulang lagi jam berikutnya.
+  2. Status 'error'  -> HANYA dilaporkan. Tidak dicoba ulang di sini: jadwal "Cek ulang posting
+     gagal Repliz" yang menangani retry (supaya tidak dobel).
   3. Status 'success' -> bangun ulang thread yang tayang (repliz_list_content type=reply) dan
      bandingkan bagian per bagian dengan naskah di jadwal:
        - jumlah bagian lengkap, tiap bagian punya postId dan benar-benar tayang
@@ -15,11 +15,10 @@ Tiap jam (jadwal cloud), untuk tiap akun Threads:
   4. Bagian yang hilang/beda HANYA dilaporkan. Tidak pernah posting ulang atau menghapus.
 
 Pakai:
-  export REPLIZ_HELPER=/path/ke/mcp.py
-  python3 tools/thread/cek_tayang.py            # cek + coba ulang yang error
-  python3 tools/thread/cek_tayang.py --coba     # cek saja, tanpa coba ulang
+  export REPLIZ_ACCESS_KEY=... REPLIZ_SECRET_KEY=...   # atau REPLIZ_HELPER=/path/ke/mcp.py
+  python3 tools/thread/cek_tayang.py
   python3 tools/thread/cek_tayang.py --jam 72   # jendela waktu lain (default 26 jam)
-Keluaran: ringkasan; baris "MASALAH" hanya muncul bila ada yang salah.
+Keluaran: ringkasan; baris "MASALAH" hanya muncul bila ada yang salah (kode keluar 1).
 """
 import datetime as dt, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +32,6 @@ AKUN_THREADS = {
     "edugamelabs.id": "6afc6737fc43f81b789dc479",
 }
 DRAF = os.path.join(HERE, "..", "..", "drafts", "thread")
-STATUS = os.path.join(DRAF, "_cek_tayang_status.json")   # di .gitignore
 LINK_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(?:com|net|app|id|my|link)\b", re.I)
 WIB = dt.timezone(dt.timedelta(hours=7))
 
@@ -44,10 +42,6 @@ def repliz(tool, args):
 def norm(t): return " ".join((t or "").split())
 
 def wib(iso): return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(WIB).strftime("%d %b %H:%M")
-
-def muat_status():
-    try: return json.load(open(STATUS))
-    except Exception: return {"dicoba_ulang": {}}
 
 def draf_sharing():
     """Hook (80 huruf pertama) dari draf repo bermode sharing."""
@@ -116,10 +110,9 @@ def cek_jadwal(s, live, sharing_hooks):
     return m
 
 def main():
-    coba = "--coba" in sys.argv
     jam = int(sys.argv[sys.argv.index("--jam") + 1]) if "--jam" in sys.argv else 26
     now = dt.datetime.now(dt.timezone.utc)
-    st = muat_status(); sharing_hooks = draf_sharing()
+    sharing_hooks = draf_sharing()
     laporan, ok, berjalan = [], 0, 0
     for nama, acc in AKUN_THREADS.items():
         r = repliz("repliz_list_schedules", {"accountIds": [acc], "limit": 100,
@@ -137,20 +130,11 @@ def main():
             n = 1 + len(s.get("replies", []))
             st_ = s.get("status"); rs = [x.get("status") for x in s.get("replies", [])]
             if st_ == "error" or "error" in rs:
-                if sid in st["dicoba_ulang"]:
-                    laporan.append(f"@{nama} {waktu} ({sid}): MASALAH masih error setelah dicoba ulang "
-                                   f"{st['dicoba_ulang'][sid]}. Perlu dicek manual (akun/token?).")
-                elif (now - dt.datetime.fromisoformat(s["scheduleAt"].replace("Z", "+00:00"))).total_seconds() > 3 * 3600:
-                    laporan.append(f"@{nama} {waktu} ({sid}): MASALAH status error, sudah lewat 3 jam jadi TIDAK "
-                                   f"dicoba ulang otomatis (biar konten lama tidak tiba-tiba tayang)")
-                elif coba:
-                    laporan.append(f"@{nama} {waktu} ({sid}): MASALAH status error (mode --coba, tidak dicoba ulang)")
-                else:
-                    rr = repliz("repliz_retry_schedule", {"scheduleId": sid})
-                    st["dicoba_ulang"][sid] = now.astimezone(WIB).strftime("%d %b %H:%M WIB")
-                    hasil = "gagal: " + rr["error"][:120] if "error" in rr else "terkirim, dicek lagi jam depan"
-                    if "error" in rr and "token" in rr["error"].lower(): hasil += " -> akun perlu disambung ulang di Repliz"
-                    laporan.append(f"@{nama} {waktu} ({sid}): MASALAH Repliz error, dicoba ulang 1x ({hasil})")
+                # Tidak dicoba ulang di sini: cek ulang Repliz (jadwal terpisah) yang menangani retry.
+                pesan = next((x.get("errorMessage") for x in [s] + s.get("replies", []) if x.get("errorMessage")), "") or ""
+                saran = " -> akun perlu disambung ulang di Repliz" if "token" in pesan.lower() else ""
+                laporan.append(f"@{nama} {waktu} ({sid}): MASALAH status error di Repliz"
+                               + (f" ({pesan[:120]})" if pesan else "") + saran)
                 continue
             if st_ in ("pending", "process") or "pending" in rs or "process" in rs:
                 telat = (now - dt.datetime.fromisoformat(s["scheduleAt"].replace("Z", "+00:00"))).total_seconds() / 60
@@ -165,13 +149,12 @@ def main():
                 laporan.append(f"@{nama} {waktu} ({sid}, {n} bagian): MASALAH\n    - " + "\n    - ".join(masalah)
                                + (f"\n    link: {s['postUrl']}" if s.get("postUrl") else ""))
             else: ok += 1
-    if not coba:
-        os.makedirs(DRAF, exist_ok=True)
-        json.dump(st, open(STATUS, "w"), indent=1, ensure_ascii=False)
     print(f"Cek thread tayang {now.astimezone(WIB):%d %b %H:%M} WIB (jendela {jam} jam): "
           f"{ok} thread lengkap & runtut, {berjalan} masih berjalan, "
           f"{sum('MASALAH' in x for x in laporan)} bermasalah.")
     for x in laporan: print("-", x)
+    # Kode keluar 1 kalau ada masalah, supaya GitHub Actions bisa memberi kabar hanya saat perlu.
+    return 1 if any("MASALAH" in x or "gagal membaca" in x for x in laporan) else 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

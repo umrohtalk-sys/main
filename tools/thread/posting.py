@@ -17,7 +17,17 @@ from cek_thread import AKUN  # noqa: E402
 
 def repliz(tool, args):
     helper = os.environ.get("REPLIZ_HELPER")
-    if not helper: sys.exit("REPLIZ_HELPER belum di-set (path ke mcp.py di luar repo).")
+    if not helper:
+        # Tanpa helper: pakai klien di repo dengan kunci dari environment (GitHub Actions secret).
+        import repliz_mcp
+        if not repliz_mcp.tersedia():
+            sys.exit("Kunci Repliz belum ada: set REPLIZ_ACCESS_KEY + REPLIZ_SECRET_KEY, atau REPLIZ_HELPER.")
+        try: teks = repliz_mcp.panggil_teks(tool, args)
+        except Exception as e: sys.exit(f"Repliz error: {e}")
+        try: return json.loads(teks)
+        except Exception:
+            if "error" not in teks.lower(): return {"raw": teks.strip()[:300]}
+            sys.exit(f"Repliz error: {teks[-300:]}")
     o = subprocess.run(["python3", helper, "repliz", tool, json.dumps(args)], capture_output=True, text=True,
                        cwd=os.path.dirname(helper))
     try: return json.loads(o.stdout)
